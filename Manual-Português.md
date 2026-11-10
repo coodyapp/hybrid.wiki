@@ -1,0 +1,518 @@
+> Manual do Hybrid OS 0.37.1. Também no `hyt` (`g h`) e em https://hyos.coody.app/manual/. Esta página é gerada a partir do manual que vem com o Hybrid OS; edições feitas aqui são substituídas na próxima versão.
+
+# Manual do Hybrid OS
+
+Tudo o que o Hybrid OS faz, um capítulo curto por área.
+
+## Começando
+
+O Hybrid OS organiza seus projetos, experimentos e agentes de IA no seu próprio computador. Ele tem três partes: `hybridd` (o daemon, um programa que fica rodando em segundo plano), `hy` (os comandos que você digita) e `hyt` (a tela que você usa no dia a dia).
+
+```bash
+brew install coodyapp/tap/hybrid-os
+hy doctor
+hy daemon start
+hyt
+```
+
+**No hyt**
+
+- `1` a `0` abrem as dez primeiras telas. `g` e depois uma letra abre qualquer tela, por exemplo `g p` para Projects.
+- `Tab` vai para a próxima tela. `j` e `k` descem e sobem na lista. `Enter` abre os detalhes e `Esc` volta.
+- `/` filtra a lista que você está vendo.
+- `?` mostra as teclas da tela atual. `:` abre uma busca com todas as telas e ações.
+- `g h` abre este manual. Nele, `j` e `k` escolhem o capítulo, `PgUp` e `PgDn` rolam o texto e `L` troca o idioma (a escolha fica guardada).
+- `q` fecha o hyt. O daemon continua rodando.
+
+**No terminal**
+
+- `hy doctor` confere o seu computador e não muda nada.
+- `hy daemon start` inicia o daemon. `hy daemon stop` encerra o daemon.
+- `hy tui <screen>` abre o hyt direto em uma tela. Digitar só `hy` também abre o hyt.
+- `hy version` mostra a versão instalada.
+
+**Bom saber**
+
+- O daemon nunca inicia sozinho. Você inicia quando quiser.
+- A última linha do hyt sempre mostra as teclas que funcionam naquele momento.
+- Este manual também está no site do Hybrid OS, em hyos.coody.app/manual, e na wiki do GitHub, em github.com/coodyapp/hybrid-os/wiki.
+- O próximo capítulo explica como instalar no macOS e no Linux.
+- Na primeira vez, o hyt mostra uma animação curta de abertura e depois uma configuração guiada. Aperte `m` nela para ler este manual. Em Settings (`g s`) dá para desligar a animação.
+
+## Instalação
+
+O Hybrid OS roda no macOS com Apple Silicon e no Linux (x86_64 e arm64, glibc 2.28 ou mais nova). O daemon `hybridd`, o `hy` e o `hyt` são instalados juntos e precisam ficar na mesma pasta.
+
+**No macOS**
+
+```bash
+brew install coodyapp/tap/hybrid-os
+```
+
+- Você precisa do Homebrew, em brew.sh. O comando instala `hybridd`, `hy` e `hyt`.
+- Sem Homebrew, a página de releases também tem um arquivo para macOS. Ele funciona como o arquivo do Linux abaixo; confira com `shasum -a 256 -c` em vez de `sha256sum -c`.
+- Macs com chip Intel ainda não têm download.
+- O app Desktop é um download separado (veja o capítulo App Desktop).
+
+**No Linux**
+
+Com o Homebrew no Linux, o mesmo comando funciona. Sem Homebrew, baixe o arquivo do seu computador na página de releases, github.com/coodyapp/hybrid-os/releases, e coloque os três programas numa pasta que esteja no seu `PATH`:
+
+```bash
+sha256sum -c hybrid-os-<version>-x86_64-unknown-linux-gnu.tar.gz.sha256
+tar -xzf hybrid-os-<version>-x86_64-unknown-linux-gnu.tar.gz
+cd hybrid-os-<version>-x86_64-unknown-linux-gnu
+install -m 755 hybridd hy hyt ~/.local/bin/
+```
+
+- Num computador arm64, use o arquivo com `aarch64` no nome. `uname -m` diz qual é o seu.
+- Cada arquivo tem um arquivo `.sha256` ao lado. A primeira linha acima confere se o download está completo e sem alterações.
+- Os programas para Linux ainda não foram testados num computador Linux de verdade.
+
+**Depois de instalar**
+
+- `hy version` mostra a versão. `hy doctor` confere o seu computador e `hy daemon start` inicia o daemon. Depois digite `hyt`.
+
+**Atualizar e remover**
+
+- Com Homebrew: `brew upgrade hybrid-os`, depois `hy daemon stop` e `hy daemon start`. `brew uninstall hybrid-os` remove os programas.
+- Sem Homebrew: pare o daemon, troque os três arquivos pelos novos e inicie de novo. Para remover, pare o daemon e apague os três arquivos.
+- Remover os programas mantém os seus dados: configurações em `~/.config/hybrid-os`, o banco e os backups em `~/.local/share/hybrid-os`, logs e o estado da tela em `~/.local/state/hybrid-os`. Apague essas pastas você mesmo só se quiser começar do zero.
+
+## Workspaces
+
+Um workspace é uma caixa que agrupa seus projetos, por exemplo um para o trabalho e outro para assuntos pessoais.
+
+**No hyt** (`2` ou `g w`)
+
+- `n` cria um workspace.
+- `Enter` faz as outras telas mostrarem só o workspace selecionado. `x` volta a mostrar todos.
+- `A` arquiva o workspace selecionado.
+- `/` filtra a lista.
+
+**No terminal**
+
+- `hy workspace list` lista seus workspaces.
+- `hy workspace create <name>` cria um workspace.
+- `hy workspace archive <workspace>` arquiva um workspace.
+
+**Bom saber**
+
+- Arquivar só muda uma marcação dentro do Hybrid OS. Nenhum arquivo é apagado.
+
+## Discovery
+
+O Discovery olha dentro das pastas que você escolher (chamadas de roots) e lista o que encontra. Você decide o que vira projeto.
+
+**No hyt** (`5` ou `g i`)
+
+- `h` e `l` trocam de aba: Suggestions, Candidates, Roots, Moves. `S` inicia uma varredura.
+- Roots: `n` adiciona uma pasta, `X` remove, `I` importa as roots escritas no `config.toml` e `K` limpa itens que sumiram há muito tempo.
+- Suggestions: `a` aceita, `s` diz que as pastas não pertencem ao mesmo projeto e `i` ignora. `H` mostra as decisões anteriores e `u` desfaz uma delas.
+- Candidates: `a` anexa a pasta a um projeto.
+- Moves: quando uma pasta foi movida ou renomeada, `a` liga a pasta de novo ao projeto dela (Reassociate) e `x` rejeita a proposta.
+
+**No terminal**
+
+- `hy discoveries add-root <path> --workspace <workspace>` adiciona uma pasta para ser examinada.
+- `hy projects scan` inicia uma varredura das suas roots.
+- `hy discoveries suggestions` lista as sugestões. `hy discoveries accept <suggestion-id> --name <name>` aceita uma delas como projeto novo.
+- `hy discoveries list` lista os candidatos (pastas encontradas, mas ainda não anexadas).
+- `hy discoveries matches` lista as pastas movidas ou renomeadas. `hy discoveries reassociate <id>` refaz a ligação de uma delas.
+- `hy discoveries import-roots` e `hy discoveries compact` mostram primeiro um plano. Acrescente `--yes` para aplicar.
+
+**Bom saber**
+
+- Nada é anexado automaticamente. A varredura só lê: ela nunca grava dentro das suas pastas.
+- O Reassociate só atualiza os registros do Hybrid OS. Nada é movido no disco.
+- Remover uma root não mexe na pasta.
+
+## Projetos
+
+Um projeto é uma ou mais pastas que você escolheu acompanhar. O Hybrid OS mostra o que há nele e como está o repositório Git.
+
+**No hyt** (`3` ou `g p`)
+
+- `Enter` abre os detalhes. `h` e `l` trocam de aba: Overview, Resources, Git.
+- Aba Resources: `x` desanexa uma pasta do projeto.
+- Aba Git: `d` mostra o diff (o que mudou) de um arquivo e `D` mostra o diff do que já está preparado para commit.
+- `A` arquiva o projeto.
+- `R` roda agentes, `O` abre uma sessão e `C` procura CVEs no projeto. Veja os capítulos de cada um.
+
+**No terminal**
+
+- `hy projects list` lista seus projetos. `hy projects show <project>` mostra um deles.
+- `hy projects attach <candidate-id> --new <name>` transforma uma pasta encontrada em um projeto novo.
+- `hy projects detach <project> --resource <resource>` tira uma pasta de um projeto.
+- `hy projects archive <project>` arquiva um projeto.
+- `hy projects git <project>` mostra o estado do Git. `hy projects diff <checkout-id> <path-token>` mostra o diff de um arquivo.
+
+**Bom saber**
+
+- A visão do Git é só leitura. O Hybrid OS nunca faz commit, push nem altera o seu repositório.
+- Desanexar e arquivar não apagam nenhum arquivo.
+- Para anexar uma pasta pelo hyt, use a aba Candidates do Discovery.
+
+## Experimentos e promoção
+
+Um experimento é uma pasta de teste encontrada dentro de uma root de experimentos. A promoção transforma um experimento em um projeto de verdade.
+
+**No hyt** (`4` ou `g e`)
+
+- `h` e `l` trocam de aba: Experiments, Plans, Promotions.
+- `p` promove o experimento selecionado: preencha o formulário, leia o plano e então `a` aprova e executa.
+- `A` arquiva o experimento.
+- Aba Plans: `v` confere um plano de novo e `X` cancela o plano.
+- Aba Promotions: `c` cancela uma promoção em andamento. Se alguma parou no meio, `i` examina o que houve, `p` registra um plano de recuperação e `E` aprova e executa esse plano.
+
+**No terminal**
+
+- `hy experiments list` lista seus experimentos.
+- `hy experiments promote <experiment-id> --name <name> --workspace <workspace> --strategy <strategy>` cria um plano. A estratégia é keep (manter no lugar), move (mover) ou copy (copiar).
+- `hy promotions plans show <plan-id>` mostra um plano.
+- `hy promotions execute <plan-id> --approval <approval-id>` executa um plano aprovado.
+- `hy promotions list` lista as promoções. `hy promotions show <operation-id>` mostra uma delas.
+- `hy promotions recovery inspect <operation-id>` explica o que aconteceu com uma promoção que parou no meio.
+
+**Bom saber**
+
+- Um experimento nunca é promovido nem apagado automaticamente.
+- Promover só cria um plano. Nada é movido ou copiado antes de você aprovar.
+- Se uma promoção para no meio, o Hybrid OS não conserta sozinho. Ele mostra o que aconteceu e pede uma nova aprovação.
+
+## Aprovações e auditoria
+
+Ações sensíveis esperam o seu sim. A auditoria é o histórico de quem mudou o quê.
+
+**No hyt** (`8` ou `g a`)
+
+- `a` aprova e `x` rejeita o pedido selecionado, depois de uma prévia.
+- `v` mostra o pedido inteiro.
+- `E` aprova e já continua a ação (só para pedidos de agentes e de permissões).
+- `C` retira um pedido pendente.
+- `L` abre o registro de auditoria. Nele, `o` filtra pelo resultado e `F` abre mais filtros.
+
+**No terminal**
+
+- `hy approvals list` lista o que está esperando por você.
+- `hy approvals show <approval-id>` mostra um pedido.
+- `hy approvals approve <approval-id>` aprova o pedido. `hy approvals reject <approval-id>` rejeita.
+- `hy audit list` mostra o histórico, do mais recente para o mais antigo.
+
+**Bom saber**
+
+- Só uma pessoa pode aprovar. Agentes não aprovam nada, nem os próprios pedidos.
+- Uma aprovação vale para uma ação exata, é usada uma única vez e expira depois de um tempo.
+- Quando um comando responder que precisa de aprovação, aprove e repita o comando com `--approval <approval-id>`.
+
+## Permissões
+
+Permissões são regras que deixam o Hybrid OS mais rígido que o normal, ou mais flexível por pouco tempo.
+
+**No hyt** (`g l`)
+
+- `A` cria uma regra.
+- `R` revoga a regra selecionada.
+- `e` explica o que o Hybrid OS decidiria para uma ação, e por quê.
+- `H` mostra todas as regras, inclusive as vencidas e as revogadas.
+
+**No terminal**
+
+- `hy permissions list` lista as regras ativas.
+- `hy permissions create --effect <effect> --reason <reason>` propõe uma regra.
+- `hy permissions revoke <policy-id>` revoga uma regra.
+- `hy permissions explain <method>` mostra o que seria decidido. Não executa nada.
+
+**Bom saber**
+
+- Criar ou revogar uma regra precisa de aprovação. A primeira chamada registra o pedido. Repita com `--approval <approval-id>`.
+- Uma regra que flexibiliza algo sempre tem data para acabar. Ações destrutivas nunca ficam automáticas.
+
+## Backups
+
+Um backup é uma cópia do banco de dados do Hybrid OS (`hybrid.db`). Ele guarda os registros do Hybrid OS, não os arquivos dos seus projetos.
+
+**No hyt** (`6` ou `g o`, a tela Doctor)
+
+- `b` cria um backup agora.
+- `[` e `]` escolhem um backup.
+- `v` verifica o backup escolhido.
+
+**No terminal**
+
+- `hy backup create` cria um backup agora.
+- `hy backup list` lista os backups, do mais recente para o mais antigo.
+- `hy backup verify <name>` confere se um backup está íntegro.
+- `hy backup restore <name>` mostra o que a restauração faria. Acrescente `--yes` para restaurar de verdade.
+
+**Bom saber**
+
+- A restauração só funciona com o daemon parado. Rode `hy daemon stop` antes.
+- Não dá para restaurar pelo hyt. Use o terminal.
+- Antes de atualizar o próprio banco de dados, o Hybrid OS faz um backup sozinho.
+
+## Dependências
+
+Dependências são as outras ferramentas que o Hybrid OS pode usar, como ai-memory, ai-jail, yazi, tmux e os programas de agentes. Aqui você encontra essas ferramentas, escolhe qual cópia usar e, se quiser, instala uma cópia privada.
+
+**No hyt** (`0` ou `g n`)
+
+- `d` procura as ferramentas no seu computador e confere cada uma.
+- `[` e `]` escolhem uma instalação. `s` seleciona a instalação escolhida.
+- `I` planeja uma instalação, `u` uma atualização e `b` um rollback (voltar à versão anterior). `Enter` no plano aprova e aplica.
+- `O` mostra as operações, `T` os serviços em execução e `M` o estado do ai-memory.
+- `c` compara o que está instalado com o lock (a sua lista revisada), sem usar a rede.
+
+**No terminal**
+
+- `hy dependencies list` lista as ferramentas conhecidas.
+- `hy dependencies doctor` encontra e confere as instalações.
+- `hy dependencies select <dependency> --installation <installation>` escolhe qual cópia usar.
+- `hy dependencies install --plan <dependency>` planeja uma instalação privada. `hy dependencies apply <plan-id> --approval <approval-id>` aplica o plano.
+- `hy dependencies runtimes list` lista os serviços em execução.
+- `hy dependencies memory status` mostra o estado do ai-memory.
+
+**Bom saber**
+
+- O Hybrid OS nunca altera uma ferramenta instalada por você ou pelo sistema. Ele só instala cópias privadas, com plano e aprovação.
+- Downloads vêm desligados, e o lock começa vazio: nada pode ser instalado até você acrescentar itens a ele.
+- Iniciar o ai-memory como serviço vem desligado (`allow_managed_services`). Serviços que você mesmo iniciou aparecem na lista, mas nunca são parados nem alterados.
+
+## Agentes
+
+Agentes são programas de IA que escrevem código, como o Claude Code e o Codex. O Hybrid OS roda cada agente em uma cópia separada do seu projeto, e você revisa o resultado antes que qualquer coisa chegue aos seus arquivos.
+
+**No hyt** (`7` ou `g r` para Runs, `g t` para Integration)
+
+- Em Projects, `R` abre o formulário passo a passo: escreva a tarefa, escolha a entrada, leia o plano e aprove.
+- Em Runs, `i` examina uma Run, `e` mostra os eventos, `v` mostra o patch (o que o agente mudou) e `c` cancela. `T` mostra as tarefas.
+- `m` marca as Runs concluídas e `I` planeja a integração delas (juntar os resultados).
+- Em Integration, `d` mostra o diff de uma Run e `v` o resultado combinado.
+- `V` roda as verificações que você declarou, e `a` aplica o resultado no seu projeto depois da sua aprovação.
+
+**No terminal**
+
+- `hy agents list` mostra os agentes e se uma Run pode começar.
+- `hy agents task create --project <project> --title <title>` cria uma tarefa.
+- `hy agents snapshot plan --project <project> --checkout <checkout>` congela a entrada que o agente vai receber.
+- `hy agents group plan --snapshot <snapshot> --task <task>` planeja as Runs. `hy agents group enqueue <plan-id> --approval <approval-id>` inicia as Runs.
+- `hy agents runs` lista as Runs. `hy agents diff <run-id>` mostra o que uma Run mudou.
+- `hy agents integrate plan --project <project> --checkout <checkout> --run <run-id>` planeja a integração. `hy agents integrate apply <plan-id> --approval <approval-id>` aplica.
+
+**Bom saber**
+
+- Uma Run trabalha em um clone isolado (uma cópia só dela). Ela nunca grava no seu projeto.
+- Aplicar um resultado só altera arquivos na sua pasta de trabalho. Nunca faz stage, commit, stash nem push.
+- Iniciar agentes exige que você habilite no `config.toml`: `allow_unverified_adapters` e, onde não há sandbox verificado (uma caixa fechada para o programa), como no Linux, também `allow_unsandboxed`.
+
+## Sessões
+
+Uma sessão abre um agente dentro do seu próprio tmux (uma ferramenta que mantém janelas de terminal abertas), para você conversar direto com ele.
+
+**No hyt** (`g x`)
+
+- `o` abre uma sessão: escolha o projeto e o agente, leia a prévia e aprove. Em Projects, `O` faz o mesmo.
+- `f` leva você até a sessão selecionada.
+- `R` abre o formulário de novo, com o mesmo projeto e o mesmo agente.
+- `F` esquece a sessão: ela sai da lista e o tmux não é tocado.
+- `X` fecha a sessão, depois da sua aprovação.
+
+**No terminal**
+
+- `hy sessions backends` mostra se o tmux está pronto.
+- `hy sessions list` lista as sessões.
+- `hy sessions open --project <project> --agent <agent>` mostra uma prévia e abre o agente.
+- `hy sessions focus <link-id>` leva você até uma sessão.
+- `hy sessions forget <link-id>` esconde a sessão. `hy sessions close <link-id>` fecha.
+
+**Bom saber**
+
+- As sessões vêm desligadas. Para ligar, coloque `enabled = true` em `[sessions]` no `config.toml` e reinicie o daemon.
+- Uma sessão não é uma Run supervisionada. O agente trabalha na pasta real do seu projeto, com as suas permissões, fora do sandbox.
+- O Hybrid OS nunca lê o que aparece na tela da sessão e nunca digita nada nela.
+
+## Conectores
+
+Conectores trazem informações de fora. Hoje existe o do GitHub, só para leitura: repositório, issues, pull requests e execuções de workflow.
+
+**No hyt** (`9` ou `g c`)
+
+- `p` mostra os provedores. Ali, `e` liga um provedor, `x` desliga, `K` guarda o seu token e `n` conecta uma conta.
+- Em uma conexão, `a` concede uma permissão de leitura e `b` vincula um repositório a um projeto.
+- `o` lê o repositório selecionado.
+- `v` verifica a conexão.
+- `D` desconecta e `Z` limpa as cópias guardadas do que já foi lido.
+
+**No terminal**
+
+- `hy connectors enable <provider> --workspace <workspace>` liga um provedor em um workspace.
+- `hy connectors secret-store` mostra o comando que guarda o seu token.
+- `hy connectors connect <provider> --workspace <workspace> --secret-service <service> --secret-account <account>` conecta uma conta.
+- `hy connectors grant <connection> <capability>` concede uma permissão de leitura.
+- `hy connectors bind <connection> --project <project> --repo <repo>` vincula um repositório a um projeto.
+- `hy connectors read <binding> <collection>` lê os dados. `hy connectors list` lista as suas conexões.
+
+**Bom saber**
+
+- O seu token fica no cofre de senhas do seu sistema. Ele nunca é digitado no `hy` nem salvo no `config.toml`.
+- Conectores só leem. O Hybrid OS não grava nada no GitHub.
+- Desconectar não cancela o token no GitHub. Se precisar, faça isso no próprio GitHub.
+
+## CVEs
+
+Uma CVE é uma falha de segurança conhecida publicamente. O Hybrid OS mostra um feed de novas CVEs e pode conferir se os pacotes dos seus projetos foram afetados.
+
+**No hyt** (`g v`)
+
+- `u` mostra só os itens não lidos, `h` só os que afetam os seus projetos e `s` filtra pela gravidade.
+- `m` marca um item como lido e `M` marca todos.
+- `S` busca itens novos agora. `P` liga ou desliga a busca automática.
+- `C` verifica todos os projetos. Antes, mostra exatamente o que seria enviado.
+- `O` alterna entre o feed e os relatórios de verificação.
+
+**No terminal**
+
+- `hy cve feed` mostra o feed. `hy cve show <id>` mostra um item.
+- `hy cve sync` busca itens novos agora.
+- `hy cve polling <state>` liga ou desliga a busca automática.
+- `hy cve scan --project <project>` verifica um projeto. Mostra a lista que seria enviada e depois pergunta.
+- `hy cve reports` lista os relatórios de verificação. `hy cve status` mostra o estado do feed.
+
+**Bom saber**
+
+- As CVEs vêm desligadas. Nada vai para a rede até você ligar o provedor `cve-now` com `hy connectors enable <provider> --workspace <workspace>`.
+- Uma verificação envia só o nome e a versão dos pacotes que vêm de registros públicos, e só depois que você confirma a lista. Nenhum arquivo, caminho ou nome de projeto é enviado.
+
+## Skills
+
+Uma skill é uma pasta de instruções que um agente pode usar. O Hybrid OS deixa você revisar uma skill, confiar nela e escolher onde ela fica disponível.
+
+**No hyt** (`g k`)
+
+- `A` adiciona uma fonte (uma pasta com skills). `O` mostra as fontes.
+- `S` examina a fonte de novo.
+- `v` mostra o conteúdo para você revisar.
+- `t` confia na versão revisada, `u` suspende e `X` revoga.
+- `b` deixa uma skill confiável disponível em tudo, em um workspace ou em um único projeto. `U` desfaz isso.
+
+**No terminal**
+
+- `hy skills add-source <path>` registra uma pasta de skills. `hy skills scan <source>` lê a pasta.
+- `hy skills list` lista as skills. `hy skills revision <revision> --content` imprime uma delas para revisão.
+- `hy skills trust <revision> --digest <digest>` confia naquela versão exata.
+- `hy skills bind <skill> --revision <revision> --scope <scope>` deixa a skill disponível.
+- `hy skills effective --project <project>` mostra quais skills um projeto recebe.
+
+**Bom saber**
+
+- O Hybrid OS nunca executa uma skill. Ele só lê os arquivos e compara.
+- A confiança vale para uma versão exata. Se os arquivos mudarem, a nova versão começa como não revisada.
+- Um agente só recebe as skills que você indicar ao planejar a Run dele.
+
+## Servidores MCP
+
+Um servidor MCP é um pequeno programa local que oferece ferramentas aos agentes. O Hybrid OS guarda a lista dos servidores e das ferramentas que você revisou.
+
+**No hyt** (`g m`)
+
+- `A` registra um servidor. Nada é iniciado.
+- `t` confia na configuração. `e` liga o servidor e `x` desliga.
+- `R` inicia o servidor só para ler a lista de ferramentas dele (o catálogo). Isso precisa de aprovação.
+- `v` mostra os itens do catálogo e `a` aprova o catálogo.
+- `c` classifica uma ferramenta para que os agentes possam usá-la. `D` confere o servidor sem iniciá-lo.
+
+**No terminal**
+
+- `hy mcp register <key> --executable <path>` registra um servidor. `hy mcp list` lista os servidores.
+- `hy mcp trust <server> --digest <digest>` confia na configuração.
+- `hy mcp refresh <server>` inicia o servidor e lê o catálogo (precisa de aprovação).
+- `hy mcp approve <catalog> --digest <digest>` aprova um catálogo.
+- `hy mcp classify <catalog> --tool <tool> --effect <effect> --digest <digest>` libera uma ferramenta de leitura nas Runs de agentes.
+- `hy mcp doctor <server>` confere um servidor sem iniciá-lo.
+
+**Bom saber**
+
+- Registrar não inicia nada. Um servidor só é iniciado com a sua aprovação.
+- Aprovar um catálogo não libera as ferramentas dele. Cada ferramenta precisa ser classificada, e só ferramentas de leitura são aceitas.
+- Nenhuma senha ou token do seu computador é passado a um servidor MCP.
+
+## Saúde e status
+
+Aqui você vê se está tudo funcionando e o que está esperando por você.
+
+**No hyt** (`1` ou `g d` para Dashboard, `6` ou `g o` para Doctor, `g b` para About)
+
+- O Dashboard mostra o daemon e os números de cada área, como projetos e aprovações pendentes. `S` inicia o daemon e `X` encerra o daemon, depois de uma confirmação.
+- `V` no Dashboard mostra as versões.
+- O Doctor lista cada verificação com uma dica. `r` roda as verificações de novo e `c` mostra as capacidades.
+- O About mostra as versões, a licença e os caminhos em uso.
+
+**No terminal**
+
+- `hy status` mostra em poucas linhas o daemon e o que precisa de você. `hy status --short` imprime uma linha só.
+- `hy doctor` confere o seu computador e não muda nada.
+- `hy daemon status` pergunta ao daemon como ele está.
+- `hy capabilities` lista o que este daemon consegue fazer aqui, e o motivo quando não consegue.
+- `hy events tail` mostra os eventos conforme acontecem. Acrescente `--follow` para continuar acompanhando.
+
+**Bom saber**
+
+- Tudo isso é só leitura. Conferir nunca muda nada.
+- Quando o daemon está fora do ar, o hyt continua aberto e se reconecta sozinho quando o daemon volta.
+
+## Configuração
+
+As suas preferências ficam na tela Settings do hyt. As configurações do daemon ficam em um único arquivo de texto, o `config.toml`, e ainda não existe editor para ele.
+
+**No hyt** (`g s`)
+
+- Skip intro: `Enter` ou `Space` desliga a animação de abertura ou liga de novo. Fica guardado só para você, no `ui-state.toml`, e o app Desktop também segue essa escolha.
+- Com Skip intro ligado, `hyt --intro` ainda mostra a animação uma vez. A configuração guiada não muda.
+
+**Bom saber**
+
+- O arquivo normalmente é `~/.config/hybrid-os/config.toml`. Se ele não existir, o Hybrid OS usa os valores padrão.
+- O Hybrid OS nunca cria nem altera esse arquivo. É você quem edita.
+- Depois de uma mudança, reinicie o daemon com `hy daemon stop` e `hy daemon start`. O `hy doctor` avisa se o arquivo tiver algum problema.
+
+## App Desktop
+
+O app Desktop é uma janela para macOS que mostra as mesmas informações do hyt.
+
+**Bom saber**
+
+- Ele roda em macOS com Apple Silicon. É um download separado, na página de releases.
+- Ele é só leitura: você consulta listas e detalhes. Para aprovar ou mudar algo, use o `hyt` ou o `hy`.
+- Ele precisa do `hybridd` instalado. Na primeira vez, ajuda você a iniciar o daemon, criar um workspace e adicionar uma root, sempre com confirmação.
+
+## Completions do shell
+
+As completions fazem o seu shell completar os comandos do `hy` quando você aperta `Tab`.
+
+```bash
+hy completions zsh > ~/.zfunc/_hy
+source <(hy completions bash)
+```
+
+**No terminal**
+
+- `hy completions <shell>` imprime o script para o seu shell: bash, zsh, fish, elvish ou powershell.
+
+**Bom saber**
+
+- O comando só imprime texto. Ele não instala nada: você escolhe onde salvar o script.
+
+## O que o Hybrid OS nunca faz sozinho
+
+O Hybrid OS mostra e propõe. Quem decide é você. Estas regras valem em todas as áreas.
+
+**Bom saber**
+
+- Ele nunca anexa uma pasta a um projeto. A varredura só lê e lista.
+- Ele nunca promove, move, copia ou apaga um experimento ou uma pasta de projeto sem um plano aprovado por você.
+- Ele nunca faz commit, push nem altera os seus repositórios Git. O resultado de um agente só chega à sua pasta de trabalho quando você aplica.
+- Ele nunca deixa um agente gravar no seu projeto durante uma Run. Cada Run trabalha no próprio clone isolado.
+- Ele nunca executa uma skill, e nunca inicia um servidor MCP, uma sessão ou um serviço gerenciado sem a sua aprovação.
+- Ele nunca envia nada para a rede sem que você tenha ligado a função. Conectores e CVEs só funcionam se você ativar, e os tokens ficam no cofre de senhas do seu sistema.
+- Ele nunca instala nem atualiza uma ferramenta por conta própria, e nunca mexe em uma ferramenta que você instalou.
+- Ele nunca aprova no seu lugar. Só uma pessoa pode aprovar, e toda mudança fica registrada na auditoria.
