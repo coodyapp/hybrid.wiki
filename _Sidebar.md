@@ -4,6 +4,7 @@
 
 - [Getting started](Manual-English#getting-started)
 - [Install](Manual-English#install)
+- [Updates](Manual-English#updates)
 - [Workspaces](Manual-English#workspaces)
 - [Discovery](Manual-English#discovery)
 - [Projects](Manual-English#projects)
@@ -28,6 +29,7 @@
 
 - [Começando](Manual-Português#começando)
 - [Instalação](Manual-Português#instalação)
+- [Atualizações](Manual-Português#atualizações)
 - [Workspaces](Manual-Português#workspaces)
 - [Discovery](Manual-Português#discovery)
 - [Projetos](Manual-Português#projetos)

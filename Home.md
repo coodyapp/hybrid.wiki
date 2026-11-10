@@ -1,6 +1,6 @@
 # Hybrid OS
 
-The user manual of Hybrid OS 0.37.1, in English and Portuguese. O manual do usuário do Hybrid OS 0.37.1, em inglês e português.
+The user manual of Hybrid OS 0.38.0, in English and Portuguese. O manual do usuário do Hybrid OS 0.38.0, em inglês e português.
 
 Website: https://hyos.coody.app · Releases: https://github.com/coodyapp/hybrid-os/releases
 
@@ -8,6 +8,7 @@ Website: https://hyos.coody.app · Releases: https://github.com/coodyapp/hybrid-
 
 - [Getting started](Manual-English#getting-started)
 - [Install](Manual-English#install)
+- [Updates](Manual-English#updates)
 - [Workspaces](Manual-English#workspaces)
 - [Discovery](Manual-English#discovery)
 - [Projects](Manual-English#projects)
@@ -32,6 +33,7 @@ Website: https://hyos.coody.app · Releases: https://github.com/coodyapp/hybrid-
 
 - [Começando](Manual-Português#começando)
 - [Instalação](Manual-Português#instalação)
+- [Atualizações](Manual-Português#atualizações)
 - [Workspaces](Manual-Português#workspaces)
 - [Discovery](Manual-Português#discovery)
 - [Projetos](Manual-Português#projetos)

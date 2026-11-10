@@ -1,4 +1,4 @@
-> Manual do Hybrid OS 0.37.1. Também no `hyt` (`g h`) e em https://hyos.coody.app/manual/. Esta página é gerada a partir do manual que vem com o Hybrid OS; edições feitas aqui são substituídas na próxima versão.
+> Manual do Hybrid OS 0.38.0. Também no `hyt` (`g h`) e em https://hyos.coody.app/manual/. Esta página é gerada a partir do manual que vem com o Hybrid OS; edições feitas aqui são substituídas na próxima versão.
 
 # Manual do Hybrid OS
 
@@ -56,7 +56,13 @@ brew install coodyapp/tap/hybrid-os
 
 **No Linux**
 
-Com o Homebrew no Linux, o mesmo comando funciona. Sem Homebrew, baixe o arquivo do seu computador na página de releases, github.com/coodyapp/hybrid-os/releases, e coloque os três programas numa pasta que esteja no seu `PATH`:
+O jeito mais simples é o instalador do site. Ele escolhe o arquivo do seu computador (x86_64 ou arm64), confere com o arquivo `.sha256` e coloca os três programas em `~/.local/bin`:
+
+```bash
+curl -fsSL https://hyos.coody.app/install.sh | sh
+```
+
+Dá para ler o instalador antes: abra hyos.coody.app/install.sh no navegador. Com o Homebrew no Linux, o comando do macOS também funciona. Para fazer à mão, baixe o arquivo do seu computador na página de releases, github.com/coodyapp/hybrid-os/releases, e coloque os três programas numa pasta que esteja no seu `PATH`:
 
 ```bash
 sha256sum -c hybrid-os-<version>-x86_64-unknown-linux-gnu.tar.gz.sha256
@@ -78,6 +84,27 @@ install -m 755 hybridd hy hyt ~/.local/bin/
 - Com Homebrew: `brew upgrade hybrid-os`, depois `hy daemon stop` e `hy daemon start`. `brew uninstall hybrid-os` remove os programas.
 - Sem Homebrew: pare o daemon, troque os três arquivos pelos novos e inicie de novo. Para remover, pare o daemon e apague os três arquivos.
 - Remover os programas mantém os seus dados: configurações em `~/.config/hybrid-os`, o banco e os backups em `~/.local/share/hybrid-os`, logs e o estado da tela em `~/.local/state/hybrid-os`. Apague essas pastas você mesmo só se quiser começar do zero.
+
+## Atualizações
+
+O Hybrid OS pode avisar quando sai uma versão nova. Ele nunca se atualiza sozinho: ele diz o que rodar.
+
+**No hyt** (`g s`, a tela Settings)
+
+- Check for updates: `Enter` ou `Space` liga. A partir daí, no máximo uma vez por dia, o daemon pergunta ao site do Hybrid OS qual é a versão mais nova. A configuração guiada também oferece isso, com `u`.
+- `c` confere na hora, mesmo com a opção desligada.
+- Quando existe uma versão mais nova, a linha de cima mostra `↑` e a versão, e a tela About (`g b`) diz como atualizar.
+
+**No terminal**
+
+- `hy update check` pergunta ao site agora e diz se existe versão mais nova e como obtê-la.
+- `hy update status` mostra o que o daemon soube da última vez, sem perguntar de novo.
+
+**Bom saber**
+
+- Vem desligado. Nada é perguntado até você ligar a opção ou rodar `hy update check`.
+- Só o daemon pergunta, e só pergunta qual é a versão mais nova: nada sobre você ou o seu computador é enviado.
+- Para atualizar, siga o capítulo Instalação: `brew upgrade hybrid-os`, ou o arquivo novo da página de releases, depois `hy daemon stop` e `hy daemon start`.
 
 ## Workspaces
 
@@ -468,6 +495,8 @@ As suas preferências ficam na tela Settings do hyt. As configurações do daemo
 
 - Skip intro: `Enter` ou `Space` desliga a animação de abertura ou liga de novo. Fica guardado só para você, no `ui-state.toml`, e o app Desktop também segue essa escolha.
 - Com Skip intro ligado, `hyt --intro` ainda mostra a animação uma vez. A configuração guiada não muda.
+- Check for updates: no máximo uma vez por dia, o daemon pergunta ao site do Hybrid OS qual é a versão mais nova (veja o capítulo Atualizações). `c` confere na hora.
+- `j` e `k` escolhem a linha.
 
 **Bom saber**
 
