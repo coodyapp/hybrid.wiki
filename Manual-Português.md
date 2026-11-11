@@ -1,4 +1,4 @@
-> Manual do Hybrid OS 0.39.0. Também no `hyt` (`g h`) e em https://hyos.coody.app/manual/. Esta página é gerada a partir do manual que vem com o Hybrid OS; edições feitas aqui são substituídas na próxima versão.
+> Manual do Hybrid OS 0.40.0. Também no `hyt` (`g h`) e em https://hyos.coody.app/manual/. Esta página é gerada a partir do manual que vem com o Hybrid OS; edições feitas aqui são substituídas na próxima versão.
 
 # Manual do Hybrid OS
 
@@ -347,6 +347,8 @@ Uma sessão abre um agente dentro do seu próprio tmux (uma ferramenta que mant�
 - `R` abre o formulário de novo, com o mesmo projeto e o mesmo agente.
 - `F` esquece a sessão: ela sai da lista e o tmux não é tocado.
 - `X` fecha a sessão, depois da sua aprovação.
+- A lista põe primeiro os agentes que precisam de você: uma aprovação, uma pergunta e depois um resultado novo. `⚑` marca esses agentes, a coluna AGENT STATE diz o que cada um está fazendo e o item Sessions do menu conta quantos são.
+- Settings › Notify me também manda uma notificação do sistema quando um agente precisa de você ou termina.
 
 **No terminal**
 
@@ -355,12 +357,14 @@ Uma sessão abre um agente dentro do seu próprio tmux (uma ferramenta que mant�
 - `hy sessions open --project <project> --agent <agent>` mostra uma prévia e abre o agente.
 - `hy sessions focus <link-id>` leva você até uma sessão.
 - `hy sessions forget <link-id>` esconde a sessão. `hy sessions close <link-id>` fecha.
+- `hy sessions wait <link-id> --for needs_approval` espera até o agente chegar nesse estado.
 
 **Bom saber**
 
 - As sessões vêm desligadas. Para ligar, coloque `enabled = true` em `[sessions]` no `config.toml` e reinicie o daemon.
 - Uma sessão não é uma Run supervisionada. O agente trabalha na pasta real do seu projeto, com as suas permissões, fora do sandbox.
-- O Hybrid OS nunca lê o que aparece na tela da sessão e nunca digita nada nela.
+- O agente roda com o próprio login (assinatura ou chave de API) e a própria configuração. O Hybrid OS só acrescenta um arquivo de configurações feito para aquela sessão, para o agente avisar quando está trabalhando, esperando por você ou terminou. Ele nunca envia seus prompts nem as respostas do agente. Para desligar, coloque `hooks = false` em `[sessions]`.
+- O Hybrid OS nunca digita nada numa sessão. Ele só lê a tela se você colocar `screen_state = true` em `[sessions]`, e não guarda nada dela.
 
 ## Conectores
 
@@ -500,6 +504,7 @@ As suas preferências ficam na tela Settings do hyt. As configurações do daemo
 - Skip intro: `Enter` ou `Space` desliga a animação de abertura ou liga de novo. Fica guardado só para você, no `ui-state.toml`, e o app Desktop também segue essa escolha.
 - Com Skip intro ligado, `hyt --intro` ainda mostra a animação uma vez. A configuração guiada não muda.
 - Check for updates: no máximo uma vez por dia, o daemon pergunta ao site do Hybrid OS qual é a versão mais nova (veja o capítulo Atualizações). `c` confere na hora.
+- Notify me: uma notificação do sistema quando um agente numa sessão precisa de você ou termina. Ela diz só o agente e o projeto. Vem desligada.
 - `j` e `k` escolhem a linha.
 
 **Bom saber**

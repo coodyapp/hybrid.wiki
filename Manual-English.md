@@ -1,4 +1,4 @@
-> Hybrid OS 0.39.0 manual. Also in `hyt` (`g h`) and at https://hyos.coody.app/manual/. This page is generated from the manual shipped with Hybrid OS; edits made here are replaced with the next version.
+> Hybrid OS 0.40.0 manual. Also in `hyt` (`g h`) and at https://hyos.coody.app/manual/. This page is generated from the manual shipped with Hybrid OS; edits made here are replaced with the next version.
 
 # Hybrid OS manual
 
@@ -347,6 +347,8 @@ A session opens an agent inside your own tmux (a tool that keeps terminal window
 - `R` opens the form again with the same project and agent.
 - `F` forgets the session: it leaves the list and tmux is not touched.
 - `X` closes the session, after your approval.
+- The list puts first the agents that need you: an approval, a question, then a new result. `⚑` marks them, the AGENT STATE column says what each agent is doing, and the Sessions menu entry counts them.
+- Settings › Notify me also sends a desktop notification when an agent needs you or finishes.
 
 **In the terminal**
 
@@ -355,12 +357,14 @@ A session opens an agent inside your own tmux (a tool that keeps terminal window
 - `hy sessions open --project <project> --agent <agent>` shows a preview and opens the agent.
 - `hy sessions focus <link-id>` takes you to a session.
 - `hy sessions forget <link-id>` hides it. `hy sessions close <link-id>` closes it.
+- `hy sessions wait <link-id> --for needs_approval` waits until the agent reaches that state.
 
 **Good to know**
 
 - Sessions are off by default. Turn them on with `enabled = true` under `[sessions]` in `config.toml`, then restart the daemon.
 - A session is not a supervised Run. The agent works in your real project folder, with your permissions, outside the sandbox.
-- Hybrid OS never reads what is on the session screen and never types into it.
+- The agent runs with its own login (subscription or API key) and its own configuration. Hybrid OS only adds a settings file made for that session, so the agent can say when it is working, waiting for you or done. It never sends your prompts or the agent's answers. Turn it off with `hooks = false` under `[sessions]`.
+- Hybrid OS never types into a session. It reads the screen only if you set `screen_state = true` under `[sessions]`, and keeps nothing of it.
 
 ## Connectors
 
@@ -500,6 +504,7 @@ Your own preferences are on the Settings screen of hyt. The settings of the daem
 - Skip intro: `Enter` or `Space` turns the opening animation off or on again. It is saved only for you, in `ui-state.toml`, and the Desktop app follows it too.
 - With Skip intro on, `hyt --intro` still plays the animation once. The guided setup is not affected.
 - Check for updates: once a day at most, the daemon asks the Hybrid OS site for the newest version (see the Updates chapter). `c` checks now.
+- Notify me: a desktop notification when an agent in a session needs you or finishes. It names the agent and the project only. Off by default.
 - `j` and `k` choose the row.
 
 **Good to know**
