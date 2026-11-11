@@ -1,4 +1,4 @@
-> Manual do Hybrid OS 0.38.0. Também no `hyt` (`g h`) e em https://hyos.coody.app/manual/. Esta página é gerada a partir do manual que vem com o Hybrid OS; edições feitas aqui são substituídas na próxima versão.
+> Manual do Hybrid OS 0.39.0. Também no `hyt` (`g h`) e em https://hyos.coody.app/manual/. Esta página é gerada a partir do manual que vem com o Hybrid OS; edições feitas aqui são substituídas na próxima versão.
 
 # Manual do Hybrid OS
 
@@ -162,7 +162,8 @@ Um projeto é uma ou mais pastas que você escolheu acompanhar. O Hybrid OS most
 
 - `Enter` abre os detalhes. `h` e `l` trocam de aba: Overview, Resources, Git.
 - Aba Resources: `x` desanexa uma pasta do projeto.
-- Aba Git: `d` mostra o diff (o que mudou) de um arquivo e `D` mostra o diff do que já está preparado para commit.
+- Aba Git: `v` alterna entre três visões. Status lista os arquivos alterados: `d` mostra o diff (o que mudou) de um arquivo e `D` mostra o diff do que já está preparado para commit. History lista os commits, e mais aparecem conforme você desce. Branches lista as branches com o último commit e quanto estão à frente ou atrás; `a` inclui as remotas.
+- Com a aba Git aberta, ela se atualiza sozinha: um commit, uma troca de branch ou um arquivo editado aparecem em menos de um segundo. A aba mostra `● live`. `r` atualiza à mão.
 - `A` arquiva o projeto.
 - `R` roda agentes, `O` abre uma sessão e `C` procura CVEs no projeto. Veja os capítulos de cada um.
 
@@ -173,11 +174,14 @@ Um projeto é uma ou mais pastas que você escolheu acompanhar. O Hybrid OS most
 - `hy projects detach <project> --resource <resource>` tira uma pasta de um projeto.
 - `hy projects archive <project>` arquiva um projeto.
 - `hy projects git <project>` mostra o estado do Git. `hy projects diff <checkout-id> <path-token>` mostra o diff de um arquivo.
+- `hy projects log <project>` lista os commits, uma página por vez (`--cursor` mostra a próxima). `hy projects branches <project>` lista as branches; acrescente `--remote` para as remotas.
+- `hy projects watch <project>` imprime uma linha a cada mudança na pasta, até Ctrl-C.
 
 **Bom saber**
 
 - A visão do Git é só leitura. O Hybrid OS nunca faz commit, push nem altera o seu repositório.
 - Desanexar e arquivar não apagam nenhum arquivo.
+- Vigiar só percebe que algo mudou; aí o Hybrid OS lê o estado do Git de novo. No máximo 8 pastas são vigiadas ao mesmo tempo.
 - Para anexar uma pasta pelo hyt, use a aba Candidates do Discovery.
 
 ## Experimentos e promoção

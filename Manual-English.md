@@ -1,4 +1,4 @@
-> Hybrid OS 0.38.0 manual. Also in `hyt` (`g h`) and at https://hyos.coody.app/manual/. This page is generated from the manual shipped with Hybrid OS; edits made here are replaced with the next version.
+> Hybrid OS 0.39.0 manual. Also in `hyt` (`g h`) and at https://hyos.coody.app/manual/. This page is generated from the manual shipped with Hybrid OS; edits made here are replaced with the next version.
 
 # Hybrid OS manual
 
@@ -162,7 +162,8 @@ A project is one or more folders you chose to follow. Hybrid OS shows what is in
 
 - `Enter` opens the details. `h` and `l` switch tabs: Overview, Resources, Git.
 - Resources tab: `x` detaches a folder from the project.
-- Git tab: `d` shows the diff (what changed) of a file and `D` shows the staged diff.
+- Git tab: `v` switches between three views. Status lists the changed files: `d` shows the diff (what changed) of a file and `D` shows the staged diff. History lists the commits, and more load as you go down. Branches lists the branches with their last commit and how far ahead or behind they are; `a` adds the remote ones.
+- While the Git tab is open it updates by itself: a commit, a checkout or an edited file shows up within a second. The tab says `● live`. `r` refreshes by hand.
 - `A` archives the project.
 - `R` runs agents, `O` opens a session and `C` scans the project for CVEs. See those chapters.
 
@@ -173,11 +174,14 @@ A project is one or more folders you chose to follow. Hybrid OS shows what is in
 - `hy projects detach <project> --resource <resource>` removes a folder from a project.
 - `hy projects archive <project>` archives a project.
 - `hy projects git <project>` shows the Git state. `hy projects diff <checkout-id> <path-token>` shows the diff of one file.
+- `hy projects log <project>` lists the commits, one page at a time (`--cursor` shows the next). `hy projects branches <project>` lists the branches; add `--remote` for the remote ones.
+- `hy projects watch <project>` prints a line each time the folder changes, until Ctrl-C.
 
 **Good to know**
 
 - The Git view is read-only. Hybrid OS never commits, pushes or changes your repository.
 - Detach and archive do not delete any file.
+- Watching only notices that something changed; Hybrid OS then reads the Git state again. At most 8 folders are watched at the same time.
 - To attach a folder in hyt, use the Candidates tab of Discovery.
 
 ## Experiments and promotion
