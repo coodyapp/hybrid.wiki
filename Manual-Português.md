@@ -1,4 +1,4 @@
-> Manual do Hybrid OS 0.40.0. Também no `hyt` (`g h`) e em https://hyos.coody.app/manual/. Esta página é gerada a partir do manual que vem com o Hybrid OS; edições feitas aqui são substituídas na próxima versão.
+> Manual do Hybrid OS 0.41.0. Também no `hyt` (`g h`) e em https://hyos.coody.app/manual/. Esta página é gerada a partir do manual que vem com o Hybrid OS; edições feitas aqui são substituídas na próxima versão.
 
 # Manual do Hybrid OS
 
@@ -37,7 +37,7 @@ hyt
 - A última linha do hyt sempre mostra as teclas que funcionam naquele momento.
 - Este manual também está no site do Hybrid OS, em hyos.coody.app/manual, e na wiki do GitHub, em github.com/coodyapp/hybrid-os/wiki.
 - O próximo capítulo explica como instalar no macOS e no Linux.
-- Na primeira vez, o hyt mostra uma animação curta de abertura e depois uma configuração guiada. Aperte `m` nela para ler este manual. Em Settings (`g s`) dá para desligar a animação.
+- Na primeira vez, o hyt mostra uma animação curta de abertura e depois uma configuração guiada em sete passos curtos: ela inicia o daemon, confere este computador e ajuda a criar um workspace e a escolher suas pastas. Uma barra e uma lista mostram onde você está; `Enter` faz o que o passo pede, `←` e `→` mudam de passo e `s` pula. Aperte `m` nela para ler este manual. Em Settings (`g s`) dá para desligar a animação.
 
 ## Instalação
 
@@ -365,6 +365,36 @@ Uma sessão abre um agente dentro do seu próprio tmux (uma ferramenta que mant�
 - Uma sessão não é uma Run supervisionada. O agente trabalha na pasta real do seu projeto, com as suas permissões, fora do sandbox.
 - O agente roda com o próprio login (assinatura ou chave de API) e a própria configuração. O Hybrid OS só acrescenta um arquivo de configurações feito para aquela sessão, para o agente avisar quando está trabalhando, esperando por você ou terminou. Ele nunca envia seus prompts nem as respostas do agente. Para desligar, coloque `hooks = false` em `[sessions]`.
 - O Hybrid OS nunca digita nada numa sessão. Ele só lê a tela se você colocar `screen_state = true` em `[sessions]`, e não guarda nada dela.
+
+## Tarefas
+
+Uma tarefa dá um trabalho a um agente na própria cópia do seu projeto: um worktree Git (uma segunda pasta de trabalho do mesmo repositório) numa branch só dela. Você continua trabalhando na sua pasta; o resultado só chega nela quando você aprova.
+
+**No hyt** (`g x`)
+
+- `n` começa uma tarefa: escolha o projeto e o agente, escreva um título e, se quiser, o primeiro pedido, leia a prévia e aprove. Uma aprovação cobre a branch, o worktree e a sessão do agente.
+- As tarefas abertas aparecem no topo da lista de Sessions, com o que o agente está fazendo. `⚑` marca as que esperam por você.
+- `f` leva você até a sessão da tarefa.
+- `I` prepara a volta do resultado. Revise as mudanças e aplique em Integration (`g t`), depois da sua aprovação.
+- `U` retoma a conversa do agente depois de reiniciar, na mesma pasta.
+- `D` descarta a tarefa: o worktree é removido e a branch fica.
+
+**No terminal**
+
+- `hy tasks new --project <project> --agent <agent> --title <title> --prompt <request>` mostra uma prévia e começa a tarefa.
+- `hy tasks list` lista as tarefas abertas. `hy tasks show <task-id>` mostra uma.
+- `hy tasks integrate <task-id>` prepara a volta do resultado. Depois, `hy agents integrate preview <plan-id>` mostra as mudanças e `hy agents integrate apply <plan-id>` aplica.
+- `hy tasks resume <task-id>` retoma a conversa. `hy tasks discard <task-id>` descarta a tarefa.
+
+**Bom saber**
+
+- Tarefas precisam das sessões ligadas (`enabled = true` em `[sessions]`).
+- A branch se chama `hy/<name>`. Os worktrees ficam na pasta de dados do Hybrid OS; `tasks_root` em `[sessions]` muda o lugar.
+- Se você escolher outra pasta em `tasks_root`, ela precisa ser uma pasta de verdade (não um atalho/symlink), sua, e fechada para outros usuários. Se não for, a tarefa é recusada e a mensagem diz qual pasta corrigir. Se o problema for a permissão, `chmod 700 <folder>` resolve.
+- A tarefa começa do seu último commit. Mudanças que você não fez commit ficam de fora.
+- A volta do resultado só muda arquivos na sua pasta. O Hybrid OS nunca faz commit, merge ou push; você também pode fazer o merge da branch por conta própria.
+- O descarte recusa enquanto a sessão está aberta e enquanto o worktree tem trabalho que não está salvo num commit. Arquivos ignorados no worktree são apagados junto.
+- Por enquanto, retomar funciona com o Claude Code.
 
 ## Conectores
 

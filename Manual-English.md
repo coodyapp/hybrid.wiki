@@ -1,4 +1,4 @@
-> Hybrid OS 0.40.0 manual. Also in `hyt` (`g h`) and at https://hyos.coody.app/manual/. This page is generated from the manual shipped with Hybrid OS; edits made here are replaced with the next version.
+> Hybrid OS 0.41.0 manual. Also in `hyt` (`g h`) and at https://hyos.coody.app/manual/. This page is generated from the manual shipped with Hybrid OS; edits made here are replaced with the next version.
 
 # Hybrid OS manual
 
@@ -37,7 +37,7 @@ hyt
 - The bottom line of hyt always shows the keys that work right now.
 - This manual is also on the Hybrid OS site, at hyos.coody.app/manual, and in the GitHub wiki, at github.com/coodyapp/hybrid-os/wiki.
 - The next chapter explains how to install on macOS and on Linux.
-- The first time, hyt plays a short opening animation and then a guided setup. Press `m` there to read this manual. Settings (`g s`) can turn the animation off.
+- The first time, hyt plays a short opening animation and then a guided setup in seven short steps: it starts the daemon, checks this computer, and helps you create a workspace and choose your folders. A bar and a list show where you are; `Enter` does what the step asks, `←` and `→` move between steps, and `s` skips it. Press `m` there to read this manual. Settings (`g s`) can turn the animation off.
 
 ## Install
 
@@ -365,6 +365,36 @@ A session opens an agent inside your own tmux (a tool that keeps terminal window
 - A session is not a supervised Run. The agent works in your real project folder, with your permissions, outside the sandbox.
 - The agent runs with its own login (subscription or API key) and its own configuration. Hybrid OS only adds a settings file made for that session, so the agent can say when it is working, waiting for you or done. It never sends your prompts or the agent's answers. Turn it off with `hooks = false` under `[sessions]`.
 - Hybrid OS never types into a session. It reads the screen only if you set `screen_state = true` under `[sessions]`, and keeps nothing of it.
+
+## Tasks
+
+A task gives an agent a job in its own copy of your project: a Git worktree (a second working folder of the same repository) on a branch of its own. You keep working in your folder; the result reaches it only when you approve it.
+
+**In hyt** (`g x`)
+
+- `n` starts a task: pick the project and the agent, write a title and, if you want, the first request, read the preview, approve. One approval covers the branch, the worktree and the agent session.
+- Open tasks appear at the top of the Sessions list, with what the agent is doing. `⚑` marks the ones waiting for you.
+- `f` takes you to the task's session.
+- `I` prepares bringing the result back. Review the changes and apply them in Integration (`g t`), after your approval.
+- `U` resumes the agent's conversation after a restart, in the same folder.
+- `D` discards the task: the worktree is removed and the branch stays.
+
+**In the terminal**
+
+- `hy tasks new --project <project> --agent <agent> --title <title> --prompt <request>` shows a preview and starts the task.
+- `hy tasks list` lists the open tasks. `hy tasks show <task-id>` shows one.
+- `hy tasks integrate <task-id>` prepares bringing the result back. Then `hy agents integrate preview <plan-id>` shows the changes and `hy agents integrate apply <plan-id>` applies them.
+- `hy tasks resume <task-id>` resumes the conversation. `hy tasks discard <task-id>` discards the task.
+
+**Good to know**
+
+- Tasks need sessions turned on (`enabled = true` under `[sessions]`).
+- The branch is called `hy/<name>`. The worktrees live in the Hybrid OS data folder; `tasks_root` under `[sessions]` changes the place.
+- If you choose another folder in `tasks_root`, it must be a real folder (not a link), owned by you and closed to other users. If it is not, the task is refused and the message names the folder to fix. If the problem is the permission, `chmod 700 <folder>` solves it.
+- The task starts from your last commit. Changes you have not committed stay out of it.
+- Bringing the result back changes only files in your folder. Hybrid OS never commits, merges or pushes; you can also merge the branch yourself.
+- Discard refuses while the session is open and while the worktree has work that is not saved in a commit. Ignored files in the worktree are deleted with it.
+- Resuming works for Claude Code for now.
 
 ## Connectors
 
