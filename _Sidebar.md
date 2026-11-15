@@ -22,9 +22,8 @@
 - [MCP servers](Manual-English#mcp-servers)
 - [Health and status](Manual-English#health-and-status)
 - [Settings](Manual-English#settings)
-- [Desktop app](Manual-English#desktop-app)
 - [Shell completions](Manual-English#shell-completions)
-- [What Hybrid OS never does on its own](Manual-English#what-hybrid-os-never-does-on-its-own)
+- [What Hybrid never does on its own](Manual-English#what-hybrid-never-does-on-its-own)
 
 **[Português](Manual-Português)**
 
@@ -48,6 +47,5 @@
 - [Servidores MCP](Manual-Português#servidores-mcp)
 - [Saúde e status](Manual-Português#saúde-e-status)
 - [Configuração](Manual-Português#configuração)
-- [App Desktop](Manual-Português#app-desktop)
 - [Completions do shell](Manual-Português#completions-do-shell)
-- [O que o Hybrid OS nunca faz sozinho](Manual-Português#o-que-o-hybrid-os-nunca-faz-sozinho)
+- [O que o Hybrid nunca faz sozinho](Manual-Português#o-que-o-hybrid-nunca-faz-sozinho)

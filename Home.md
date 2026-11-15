@@ -1,10 +1,10 @@
-# Hybrid OS
+# Hybrid
 
-The user manual of Hybrid OS 0.41.0, in English and Portuguese. O manual do usuário do Hybrid OS 0.41.0, em inglês e português.
+The user manual of Hybrid 0.42.0, in English and Portuguese. O manual do usuário do Hybrid 0.42.0, em inglês e português.
 
-Website: https://hyos.coody.app · Releases: https://github.com/coodyapp/hybrid-os/releases
+Website: https://hybrid.coody.app · Releases: https://github.com/coodyapp/hybrid/releases
 
-## [Hybrid OS manual](Manual-English)
+## [Hybrid manual](Manual-English)
 
 - [Getting started](Manual-English#getting-started)
 - [Install](Manual-English#install)
@@ -26,11 +26,10 @@ Website: https://hyos.coody.app · Releases: https://github.com/coodyapp/hybrid-
 - [MCP servers](Manual-English#mcp-servers)
 - [Health and status](Manual-English#health-and-status)
 - [Settings](Manual-English#settings)
-- [Desktop app](Manual-English#desktop-app)
 - [Shell completions](Manual-English#shell-completions)
-- [What Hybrid OS never does on its own](Manual-English#what-hybrid-os-never-does-on-its-own)
+- [What Hybrid never does on its own](Manual-English#what-hybrid-never-does-on-its-own)
 
-## [Manual do Hybrid OS](Manual-Português)
+## [Manual do Hybrid](Manual-Português)
 
 - [Começando](Manual-Português#começando)
 - [Instalação](Manual-Português#instalação)
@@ -52,6 +51,5 @@ Website: https://hyos.coody.app · Releases: https://github.com/coodyapp/hybrid-
 - [Servidores MCP](Manual-Português#servidores-mcp)
 - [Saúde e status](Manual-Português#saúde-e-status)
 - [Configuração](Manual-Português#configuração)
-- [App Desktop](Manual-Português#app-desktop)
 - [Completions do shell](Manual-Português#completions-do-shell)
-- [O que o Hybrid OS nunca faz sozinho](Manual-Português#o-que-o-hybrid-os-nunca-faz-sozinho)
+- [O que o Hybrid nunca faz sozinho](Manual-Português#o-que-o-hybrid-nunca-faz-sozinho)
