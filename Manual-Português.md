@@ -1,4 +1,4 @@
-> Manual do Hybrid 0.42.0. Também no `hyt` (`g h`) e em https://hybrid.coody.app/manual/. Esta página é gerada a partir do manual que vem com o Hybrid; edições feitas aqui são substituídas na próxima versão.
+> Manual do Hybrid 0.42.1. Também no `hyt` (`g h`) e em https://hybrid.coody.app/manual/. Esta página é gerada a partir do manual que vem com o Hybrid; edições feitas aqui são substituídas na próxima versão.
 
 # Manual do Hybrid
 
