@@ -1,4 +1,4 @@
-> Hybrid 0.42.1 manual. Also in `hyt` (`g h`) and at https://hybrid.coody.app/manual/. This page is generated from the manual shipped with Hybrid; edits made here are replaced with the next version.
+> Hybrid 0.43.0 manual. Also in `hyt` (`g h`) and at https://hybrid.coody.app/manual/. This page is generated from the manual shipped with Hybrid; edits made here are replaced with the next version.
 
 # Hybrid manual
 
@@ -398,6 +398,9 @@ A task gives an agent a job in its own copy of your project: a Git worktree (a s
 - `n` starts a task: pick the project and the agent, write a title and, if you want, the first request, read the preview, approve. One approval covers the branch, the worktree and the agent session.
 - Open tasks appear at the top of the Sessions list, with what the agent is doing. `⚑` marks the ones waiting for you.
 - `f` takes you to the task's session.
+- `A` adds another agent to the selected task, after a preview and approval. `[` and `]` select a participant;
+  `f` focuses that participant, `U` resumes their conversation and `X` closes their panel.
+- `L` previews and saves the panel layout: `columns` (side by side), `rows` (stacked) or `tiled` (grid).
 - `I` prepares bringing the result back. Review the changes and apply them in Integration (`g t`), after your approval.
 - `U` resumes the agent's conversation after a restart, in the same folder.
 - `D` discards the task: the worktree is removed and the branch stays.
@@ -408,10 +411,17 @@ A task gives an agent a job in its own copy of your project: a Git worktree (a s
 - `hy tasks list` lists the open tasks. `hy tasks show <task-id>` shows one.
 - `hy tasks integrate <task-id>` prepares bringing the result back. Then `hy agents integrate preview <plan-id>` shows the changes and `hy agents integrate apply <plan-id>` applies them.
 - `hy tasks resume <task-id>` resumes the conversation. `hy tasks discard <task-id>` discards the task.
+- `hy tasks add-agent <task-id> --agent <agent> --label <label> --prompt <request>` adds a participant.
+- `hy tasks resume <task-id> --agent <participant-id>` resumes one participant. Their id is in `hy tasks show <task-id>`.
+- `hy tasks layout <task-id> --layout columns` saves and applies a preset. `rows` and `tiled` are also available.
+- `--preview` on add, resume or layout only shows the proposed action. Writes need an approval; use `--approval <id>` after approving it.
 
 **Good to know**
 
 - Tasks need sessions turned on (`enabled = true` under `[sessions]`).
+- Participants share the task's worktree and can edit the same files at the same time. A reviewer label does not make an agent read-only.
+- Each participant has their own state and conversation. Resume is currently available for Claude Code with hooks enabled.
+- Closing one participant preserves the other panels. Discard is refused while any session in the task's checkout is active.
 - The branch is called `hy/<name>`. The worktrees live in the Hybrid data folder; `tasks_root` under `[sessions]` changes the place.
 - If you choose another folder in `tasks_root`, it must be a real folder (not a link), owned by you and closed to other users. If it is not, the task is refused and the message names the folder to fix. If the problem is the permission, `chmod 700 <folder>` solves it.
 - The task starts from your last commit. Changes you have not committed stay out of it.

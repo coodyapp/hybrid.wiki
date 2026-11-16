@@ -1,4 +1,4 @@
-> Manual do Hybrid 0.42.1. Também no `hyt` (`g h`) e em https://hybrid.coody.app/manual/. Esta página é gerada a partir do manual que vem com o Hybrid; edições feitas aqui são substituídas na próxima versão.
+> Manual do Hybrid 0.43.0. Também no `hyt` (`g h`) e em https://hybrid.coody.app/manual/. Esta página é gerada a partir do manual que vem com o Hybrid; edições feitas aqui são substituídas na próxima versão.
 
 # Manual do Hybrid
 
@@ -398,6 +398,9 @@ Uma tarefa dá um trabalho a um agente na própria cópia do seu projeto: um wor
 - `n` começa uma tarefa: escolha o projeto e o agente, escreva um título e, se quiser, o primeiro pedido, leia a prévia e aprove. Uma aprovação cobre a branch, o worktree e a sessão do agente.
 - As tarefas abertas aparecem no topo da lista de Sessions, com o que o agente está fazendo. `⚑` marca as que esperam por você.
 - `f` leva você até a sessão da tarefa.
+- `A` adiciona outro agente à tarefa selecionada, depois de prévia e aprovação. `[` e `]` selecionam um participante;
+  `f` foca esse participante, `U` retoma a conversa dele e `X` fecha seu painel.
+- `L` mostra a prévia e salva o layout dos painéis: `columns` (lado a lado), `rows` (empilhados) ou `tiled` (grade).
 - `I` prepara a volta do resultado. Revise as mudanças e aplique em Integration (`g t`), depois da sua aprovação.
 - `U` retoma a conversa do agente depois de reiniciar, na mesma pasta.
 - `D` descarta a tarefa: o worktree é removido e a branch fica.
@@ -408,10 +411,17 @@ Uma tarefa dá um trabalho a um agente na própria cópia do seu projeto: um wor
 - `hy tasks list` lista as tarefas abertas. `hy tasks show <task-id>` mostra uma.
 - `hy tasks integrate <task-id>` prepara a volta do resultado. Depois, `hy agents integrate preview <plan-id>` mostra as mudanças e `hy agents integrate apply <plan-id>` aplica.
 - `hy tasks resume <task-id>` retoma a conversa. `hy tasks discard <task-id>` descarta a tarefa.
+- `hy tasks add-agent <task-id> --agent <agent> --label <label> --prompt <request>` adiciona um participante.
+- `hy tasks resume <task-id> --agent <participant-id>` retoma um participante. O id dele aparece em `hy tasks show <task-id>`.
+- `hy tasks layout <task-id> --layout columns` salva e aplica um preset. `rows` e `tiled` também estão disponíveis.
+- `--preview` em add, resume ou layout só mostra a ação proposta. Escritas precisam de aprovação; use `--approval <id>` depois de aprová-la.
 
 **Bom saber**
 
 - Tarefas precisam das sessões ligadas (`enabled = true` em `[sessions]`).
+- Os participantes compartilham o worktree da tarefa e podem editar os mesmos arquivos ao mesmo tempo. O rótulo reviewer não torna um agente somente leitura.
+- Cada participante tem seu estado e sua conversa. A retomada está disponível atualmente para Claude Code com hooks ligados.
+- Fechar um participante preserva os outros painéis. Descartar é recusado enquanto qualquer sessão no checkout da tarefa estiver ativa.
 - A branch se chama `hy/<name>`. Os worktrees ficam na pasta de dados do Hybrid; `tasks_root` em `[sessions]` muda o lugar.
 - Se você escolher outra pasta em `tasks_root`, ela precisa ser uma pasta de verdade (não um atalho/symlink), sua, e fechada para outros usuários. Se não for, a tarefa é recusada e a mensagem diz qual pasta corrigir. Se o problema for a permissão, `chmod 700 <folder>` resolve.
 - A tarefa começa do seu último commit. Mudanças que você não fez commit ficam de fora.

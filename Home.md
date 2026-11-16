@@ -1,6 +1,6 @@
 # Hybrid
 
-The user manual of Hybrid 0.42.1, in English and Portuguese. O manual do usuário do Hybrid 0.42.1, em inglês e português.
+The user manual of Hybrid 0.43.0, in English and Portuguese. O manual do usuário do Hybrid 0.43.0, em inglês e português.
 
 Website: https://hybrid.coody.app · Releases: https://github.com/coodyapp/hybrid/releases
 
