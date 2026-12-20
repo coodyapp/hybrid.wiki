@@ -1,4 +1,4 @@
-> Hybrid 0.43.0 manual. Also in `hyt` (`g h`) and at https://hybrid.coody.app/manual/. This page is generated from the manual shipped with Hybrid; edits made here are replaced with the next version.
+> Hybrid 0.44.0 manual. Also in `hyt` (`g h`) and at https://hybrid.coody.app/manual/. This page is generated from the manual shipped with Hybrid; edits made here are replaced with the next version.
 
 # Hybrid manual
 
@@ -370,6 +370,8 @@ A session opens an agent inside your own tmux (a tool that keeps terminal window
 - `R` opens the form again with the same project and agent.
 - `F` forgets the session: it leaves the list and tmux is not touched.
 - `X` closes the session, after your approval.
+- In the open form, `x` turns the Hybrid context off for this session only.
+- `Enter` on a session shows its details, with its Hybrid context and the agent's latest calls. `C` revokes that context, after a confirmation.
 - The list puts first the agents that need you: an approval, a question, then a new result. `⚑` marks them, the AGENT STATE column says what each agent is doing, and the Sessions menu entry counts them.
 - Settings › Notify me also sends a desktop notification when an agent needs you or finishes.
 
@@ -381,6 +383,8 @@ A session opens an agent inside your own tmux (a tool that keeps terminal window
 - `hy sessions focus <link-id>` takes you to a session.
 - `hy sessions forget <link-id>` hides it. `hy sessions close <link-id>` closes it.
 - `hy sessions wait <link-id> --for needs_approval` waits until the agent reaches that state.
+- `--no-context` on `hy sessions open` opens the agent without the Hybrid context.
+- `hy sessions context <link-id>` shows the session's Hybrid context and the agent's latest calls. `--revoke` ends it.
 
 **Good to know**
 
@@ -388,6 +392,8 @@ A session opens an agent inside your own tmux (a tool that keeps terminal window
 - A session is not a supervised Run. The agent works in your real project folder, with your permissions, outside the sandbox.
 - The agent runs with its own login (subscription or API key) and its own configuration. Hybrid only adds a settings file made for that session, so the agent can say when it is working, waiting for you or done. It never sends your prompts or the agent's answers. Turn it off with `hooks = false` under `[sessions]`.
 - Hybrid never types into a session. It reads the screen only if you set `screen_state = true` under `[sessions]`, and keeps nothing of it.
+- Hybrid context: Claude Code and Codex sessions get read-only Hybrid tools about their own project. The agent can read the project and its checkouts, Git status, history and branches, promoted experiments, the CVE report, the tools Hybrid manages, and this manual. It cannot change anything, and it cannot see other projects. The preview says when a session gets it.
+- Each call is recorded: tool, result and size, never what was asked or answered. Access ends when the session is closed or forgotten. Turn it off for all sessions with `context = false` under `[sessions]`.
 
 ## Tasks
 
@@ -414,6 +420,7 @@ A task gives an agent a job in its own copy of your project: a Git worktree (a s
 - `hy tasks add-agent <task-id> --agent <agent> --label <label> --prompt <request>` adds a participant.
 - `hy tasks resume <task-id> --agent <participant-id>` resumes one participant. Their id is in `hy tasks show <task-id>`.
 - `hy tasks layout <task-id> --layout columns` saves and applies a preset. `rows` and `tiled` are also available.
+- `--no-context` on new, add-agent or resume opens the agent without the Hybrid context.
 - `--preview` on add, resume or layout only shows the proposed action. Writes need an approval; use `--approval <id>` after approving it.
 
 **Good to know**
